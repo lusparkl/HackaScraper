@@ -11,6 +11,7 @@ class Hackathon(HackathonInfo):
     source_link: str
 
 
-    
+class PostType(BaseModel):
+    is_hackathon: bool
 
 

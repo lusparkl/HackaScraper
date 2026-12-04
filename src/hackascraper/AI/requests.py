@@ -1,5 +1,5 @@
-from prompts import GET_DATA_PROMPT
-from hackascraper.models import HackathonInfo
+from prompts import GET_DATA_PROMPT, CLASSIFY_POST_PROMPT
+from schemas import HackathonInfo, PostType
 from openai import OpenAI
 from dotenv import load_dotenv
 from os import getenv
@@ -19,3 +19,13 @@ def get_hackathon_info(*, description: str):
 
     return response.output_parsed
     
+def classify_post(*, text: str):
+    response = client.responses.parse(
+        model="gpt-6-luna",
+        instructions=CLASSIFY_POST_PROMPT,
+        input=text,
+        text_format=PostType
+    )
+
+    return response.output_parsed
+
